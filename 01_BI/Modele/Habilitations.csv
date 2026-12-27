@@ -1,0 +1,5 @@
+﻿Rôle;Droit modèle;Table;Condition
+Lecture_Lille;read;Entite;"'Entite'[Groupe] = ""Lille"""
+Lecture_Paris;read;Entite;"'Entite'[Groupe] = ""Paris"""
+Lecture_Lyon;read;Entite;"'Entite'[Groupe] = ""Lyon"""
+Lecture_Bordeaux;read;Entite;"'Entite'[Groupe] = ""Bordeaux"""

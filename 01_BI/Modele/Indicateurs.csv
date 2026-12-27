@@ -1,0 +1,53 @@
+﻿Table;Groupe;Indicateur;Interprétation;Format;DAX
+Operations;01 Activité;Livraisons OTIF;Rapport pondéré. Commande conforme aux deux critères, 0 ou 1 / Effectif de la cellule mensuelle.;"0.00%;-0.00%;0.00%";DIVIDE(SUM('Operations'[OTIF]),COUNTROWS('Operations'))
+Operations;01 Activité;Retards;Rapport pondéré. Retard, 0 ou 1 / Effectif de la cellule mensuelle.;"0.00%;-0.00%;0.00%";DIVIDE(SUM('Operations'[Tardif]),COUNTROWS('Operations'))
+Operations;01 Activité;Colis par heure;Rapport pondéré. Nombre de colis multiplié par 60 pour le passage en heures / Temps de préparation en minutes.;0.00;DIVIDE(SUM('Operations'[Colis])*60,SUM('Operations'[Minutes]))
+Operations;01 Activité;Coût par commande;Rapport pondéré. Coût total de livraison en € / Effectif de la cellule mensuelle.;"#,0.00 ""€"";-#,0.00 ""€"";0 ""€""";DIVIDE(SUM('Operations'[Cout]),COUNTROWS('Operations'))
+Operations;01 Activité;Commandes;Effectif de la cellule mensuelle;#,0;COUNTROWS('Operations')
+Operations;01 Activité;Incomplètes;Incomplète, 0 ou 1;#,0;SUM('Operations'[Incomplet])
+Operations;01 Activité;Deux incidents;Cumul des deux incidents, 0 ou 1;#,0;SUM('Operations'[Double])
+Operations;01 Activité;Temps moyen (min);Rapport pondéré. Temps de préparation en minutes / Effectif de la cellule mensuelle.;0.00;DIVIDE(SUM('Operations'[Minutes]),COUNTROWS('Operations'))
+Operations;02 Périmètre;Volume étudié;Effectif du périmètre visible.;#,0;COUNTROWS('Operations')
+Operations;02 Périmètre;Cas observés;Commande tardive ou incomplète.;#,0;SUM('Operations'[Cible])
+Operations;02 Périmètre;Fréquence des alertes;Scans en anomalie sur les 200 derniers passages au quai.;"0.00%;-0.00%;0.00%";DIVIDE(SUM('Operations'[Alertes]),200*[Volume étudié])
+Operations;02 Périmètre;Part de volume;Part du sous-groupe parmi les groupes visibles.;"0.00%;-0.00%;0.00%";DIVIDE([Volume étudié],CALCULATE([Volume étudié],ALLSELECTED('Entite'[Groupe])))
+Operations;02 Périmètre;Statut de la ligne;Uniquement pour une observation isolée.;;"IF(HASONEVALUE('Operations'[ID]),IF([Cas observés]=1,""Cas constaté"",""Sans incident""))"
+Operations;03 Évolution;Référence N-1;Même période un an plus tôt. Vide sans année unique ou sans historique.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Calendrier'[Exercice]),CALCULATE([Livraisons OTIF],SAMEPERIODLASTYEAR('Calendrier'[Date])))
+Operations;03 Évolution;Évolution en points;Variation du ratio principal en points.;"0.00 ""pt"";-0.00 ""pt"";0.00 ""pt""";IF(NOT ISBLANK([Référence N-1]) && NOT ISBLANK([Livraisons OTIF]),100*([Livraisons OTIF]-[Référence N-1]))
+Operations;03 Évolution;Cumul annuel;Ratio recalculé depuis janvier sur les totaux.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Calendrier'[Exercice]),TOTALYTD([Livraisons OTIF],'Calendrier'[Date]))
+Operations;03 Évolution;Sur douze mois;Ratio pondéré sur les douze derniers mois complets.;"0.00%;-0.00%;0.00%";VAR FinMois = MAX('Calendrier'[Date]) RETURN IF(FinMois>=DATE(2022,12,31),CALCULATE([Livraisons OTIF],REMOVEFILTERS('Calendrier'),DATESINPERIOD('Calendrier'[Date],FinMois,-12,MONTH)))
+Operations;03 Évolution;Moyenne des mois;Chaque mois observé pèse le même poids.;"0.00%;-0.00%;0.00%";AVERAGEX(VALUES('Calendrier'[Periode]),[Livraisons OTIF])
+Operations;03 Évolution;Rang de priorité;Les groupes à examiner en premier ont un rang proche de 1.;#,0;IF(ISINSCOPE('Entite'[Groupe]),RANKX(ALLSELECTED('Entite'[Groupe]),[Livraisons OTIF], , ASC,DENSE))
+Operations;04 Simulation;Valeur A;Correction (%). Valeur de repli si aucun choix unique.;0.00;SELECTEDVALUE('Levier'[Valeur],40)
+Operations;04 Simulation;Valeur B;Coût unitaire (€). Valeur de repli si aucun choix unique.;0.00;SELECTEDVALUE('Hypothese'[Valeur],6)
+Operations;04 Simulation;Retards seuls;Retard sans défaut de contenu, seul cas pouvant être corrigé par ce scénario.;#,0;SUM('Operations'[Tardif])-[Deux incidents]
+Operations;04 Simulation;Retards résolus;Nombre entier de corrections dans le périmètre actif.;#,0;ROUND([Retards seuls]*[Valeur A]/100,0)
+Operations;04 Simulation;Frais de correction;Coût par correction multiplié par les commandes récupérées.;"#,0 ""€"";-#,0 ""€"";0 ""€""";[Retards résolus]*[Valeur B]
+Operations;04 Simulation;OTIF simulé;Taux recalculé sur les commandes visibles, sans forcer une année.;"0.00%;-0.00%;0.00%";DIVIDE(SUM('Operations'[OTIF])+[Retards résolus],[Commandes])
+Operations;04 Simulation;Gain de service;Écart entre scénario et constat, en points de pourcentage.;"0.00 ""pt"";-0.00 ""pt"";0.00 ""pt""";100*([OTIF simulé]-[Livraisons OTIF])
+Operations;04 Simulation;Échecs restants;Commandes incomplètes et retards non résolus.;#,0;[Cas observés]-[Retards résolus]
+Operations;04 Simulation;Solde de contrôle;Contrôle du double comptage, attendu à zéro.;#,0;[Cas observés]-[Retards seuls]-[Incomplètes]
+Revue;05 Revue;Population notée;Effectif de la méthode en 2025.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),COUNTROWS('Revue'))
+Revue;05 Revue;Cas positifs;Cas observés dans cet échantillon.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),SUM('Revue'[Incident]))
+Revue;05 Revue;Taille de file;Le plafond reste limité aux observations visibles.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),IF([Population notée]>0,MIN(260,[Population notée])))
+Revue;05 Revue;Cas trouvés;Tri local par probabilité décroissante puis ID croissant après filtrage.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),VAR NbPlaces = [Taille de file] RETURN IF(NbPlaces>0,SUMX(TOPN(NbPlaces,'Revue','Revue'[Note],DESC,'Revue'[ID],ASC),'Revue'[Incident])))
+Revue;05 Revue;Précision;Rapport entre détections et contrôles.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),DIVIDE([Cas trouvés],[Taille de file]))
+Revue;05 Revue;Rappel;Proportion de tous les cas réels détectés.;"0.00%;-0.00%;0.00%";IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),DIVIDE([Cas trouvés],[Cas positifs]))
+Revue;05 Revue;Fausses alertes;Contrôles qui ne révèlent aucun cas.;#,0;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),[Taille de file]-[Cas trouvés])
+Revue;05 Revue;Brier;Erreur quadratique moyenne de probabilité. Une valeur basse est préférable.;0.0000;IF(HASONEVALUE('Revue'[Methode]) && HASONEVALUE('Revue'[Objet]),AVERAGEX('Revue',POWER('Revue'[Note]-'Revue'[Incident],2)))
+Revue;05 Revue;Population retenue;Méthode retenue sur la précision moyenne de validation. Neurones.;#,0;"CALCULATE([Population notée],'Revue'[Methode]=""Neurones"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Détections retenues;Méthode retenue sur la précision moyenne de validation. Neurones.;#,0;"CALCULATE([Cas trouvés],'Revue'[Methode]=""Neurones"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Précision du modèle;Méthode retenue sur la précision moyenne de validation. Neurones.;"0.00%;-0.00%;0.00%";"CALCULATE([Précision],'Revue'[Methode]=""Neurones"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Rappel du modèle;Méthode retenue sur la précision moyenne de validation. Neurones.;"0.00%;-0.00%;0.00%";"CALCULATE([Rappel],'Revue'[Methode]=""Neurones"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Taille retenue;Méthode retenue sur la précision moyenne de validation. Neurones.;#,0;"CALCULATE([Taille de file],'Revue'[Methode]=""Neurones"",'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Effectif test;Comparaison des méthodes sur la cible principale. Population notée.;#,0;"CALCULATE([Population notée],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Revues;Comparaison des méthodes sur la cible principale. Taille de file.;#,0;"CALCULATE([Taille de file],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Détectés;Comparaison des méthodes sur la cible principale. Cas trouvés.;#,0;"CALCULATE([Cas trouvés],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Erreur Brier;Comparaison des méthodes sur la cible principale. Brier.;0.0000;"CALCULATE([Brier],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Précision par méthode;Comparaison des méthodes sur la cible principale. Précision.;"0.00%;-0.00%;0.00%";"CALCULATE([Précision],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Rappel par méthode;Comparaison des méthodes sur la cible principale. Rappel.;"0.00%;-0.00%;0.00%";"CALCULATE([Rappel],'Revue'[Objet]=""Principal"")"
+Revue;05 Revue;Détections mensuelles;Sélection indépendante de 22 observations au maximum par mois, reclassées dans le périmètre.;#,0;"IF(HASONEVALUE('Revue'[Methode]),
+   CALCULATE(SUMX(VALUES('Calendrier'[Periode]),
+       CALCULATE(SUMX(TOPN(22,'Revue','Revue'[Note],DESC,'Revue'[ID],ASC),'Revue'[Incident]))
+   ),'Revue'[Objet]=""Principal""))"
+Revue;05 Revue;Revue mensuelle retenue;Détections mensuelles de la méthode choisie sur la validation.;#,0;"CALCULATE([Détections mensuelles],'Revue'[Methode]=""Neurones"")"

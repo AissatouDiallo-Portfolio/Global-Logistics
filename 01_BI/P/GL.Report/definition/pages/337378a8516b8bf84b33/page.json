@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "337378a8516b8bf84b33",
+  "displayName": "Détail · Plateforme",
+  "displayOption": "FitToPage",
+  "width": 1500,
+  "height": 891,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFF4FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "0bca930de75d88366055",
+    "type": "Drillthrough",
+    "acceptsFilterContext": "Default",
+    "parameters": [
+      {
+        "name": "7e262cdcb14742a72b95",
+        "boundFilter": "42ae4a9055b853fcc06a",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Entite"
+              }
+            },
+            "Property": "Groupe"
+          }
+        },
+        "asAggregation": false
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "42ae4a9055b853fcc06a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Entite"
+              }
+            },
+            "Property": "Groupe"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  }
+}

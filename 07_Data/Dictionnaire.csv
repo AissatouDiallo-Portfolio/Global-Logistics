@@ -1,0 +1,18 @@
+﻿Champ,Description
+ID,Identifiant unique après dédoublonnage
+Mois,Mois de référence au format AAAA-MM
+Groupe,"Plateforme · Lille, Paris, Lyon, Bordeaux"
+Famille,"Service · Express, Standard, Relais"
+Alertes,Scans en anomalie sur les 200 derniers passages au quai
+Cible,"Commande tardive ou incomplète, 1 si oui, 0 sinon"
+Nombre,Effectif de la cellule mensuelle
+Distance,Distance en km
+Saturation,Occupation du quai en %
+Stock,Disponibilité avant préparation en %
+OTIF,"Commande conforme aux deux critères, 0 ou 1"
+Tardif,"Retard, 0 ou 1"
+Incomplet,"Incomplète, 0 ou 1"
+Double,"Cumul des deux incidents, 0 ou 1"
+Colis,Nombre de colis
+Minutes,Temps de préparation en minutes
+Cout,Coût total de livraison en €

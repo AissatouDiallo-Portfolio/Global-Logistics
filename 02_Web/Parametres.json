@@ -1,0 +1,79 @@
+{
+  "i": 5,
+  "name": "Global Logistics",
+  "sector": "Performance logistique",
+  "domain": "Livraisons complètes et ponctuelles",
+  "question": "Où agir pour livrer à temps et au complet ?",
+  "group": "Plateforme",
+  "groups": [
+    "Lille",
+    "Paris",
+    "Lyon",
+    "Bordeaux"
+  ],
+  "family": "Service",
+  "families": [
+    "Express",
+    "Standard",
+    "Relais"
+  ],
+  "kpi": [
+    [
+      "Livraisons OTIF",
+      "OTIF",
+      "Nombre",
+      "%"
+    ],
+    [
+      "Retards",
+      "Tardif",
+      "Nombre",
+      "%"
+    ],
+    [
+      "Colis par heure",
+      "Colis*60",
+      "Minutes",
+      "d"
+    ],
+    [
+      "Coût par commande",
+      "Cout",
+      "Nombre",
+      "€"
+    ]
+  ],
+  "headers": [
+    "Qualité de service",
+    "Test de capacité",
+    "Alerte avant départ",
+    "Registre des envois"
+  ],
+  "colors": [
+    "#112F48",
+    "#055B9A",
+    "#D7FA49",
+    "#EFF4FA"
+  ],
+  "cible": "Commande tardive ou incomplète",
+  "finding": "À Lyon, 73,5 % des commandes arrivent à temps et au complet, contre 85,6 % sur le réseau. 15 cumulent les deux incidents.",
+  "title": "OTIF simulé",
+  "inputs": [
+    "Retards seuls résolus (%)",
+    "Coût par action (€)"
+  ],
+  "ranges": [
+    [
+      0,
+      100,
+      5,
+      40
+    ],
+    [
+      0,
+      30,
+      1,
+      6
+    ]
+  ]
+}

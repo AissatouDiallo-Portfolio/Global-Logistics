@@ -1,0 +1,5 @@
+﻿Rôle;Plateforme;Nombre;Cas;Livraisons OTIF (%);OTIF simulé
+Lecture_Lille;Lille;648;60;90.740741;0.932099
+Lecture_Paris;Paris;648;78;87.962963;0.902778
+Lecture_Lyon;Lyon;648;172;73.45679;0.804012
+Lecture_Bordeaux;Bordeaux;648;64;90.123457;0.919753

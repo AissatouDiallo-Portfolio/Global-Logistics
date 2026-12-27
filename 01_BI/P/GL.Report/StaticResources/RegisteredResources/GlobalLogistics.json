@@ -1,0 +1,17 @@
+{
+  "name": "GlobalLogistics",
+  "dataColors": [
+    "#055B9A",
+    "#D87422",
+    "#112F48",
+    "#8A5E96",
+    "#67A47C",
+    "#ADB8CB"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#112F48",
+  "tableAccent": "#055B9A",
+  "good": "#0B6C52",
+  "bad": "#B34330",
+  "neutral": "#B47423"
+}

@@ -1,0 +1,8 @@
+Aissatou Diallo / Global Logistics / Archive des contrôles V2
+
+Microsoft.AnalysisServices.Tabular.Database DeserializeDatabase(System.String, Microsoft.AnalysisServices.Tabular.DeserializeOptions, Microsoft.AnalysisServices.CompatibilityMode)
+GlobalLogistics 7 6 4
+measures 49
+refs [('Operations', 'Calendrier'), ('Operations', 'Entite'), ('Operations', 'Categorie'), ('Revue', 'Calendrier'), ('Revue', 'Entite'), ('Revue', 'Categorie')]
+[('Lecture_Lille', 1), ('Lecture_Paris', 1), ('Lecture_Lyon', 1), ('Lecture_Bordeaux', 1)]
+TMDL ok 7 49

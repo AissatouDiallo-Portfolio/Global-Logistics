@@ -1,0 +1,5 @@
+Aissatou Diallo / Global Logistics / Archive des contrôles V2
+
+Analyse lexicale et dépendances des mesures DAX. Aucun calcul de moteur.
+Mesures sans cycle relevé dans le graphe des références    49
+Verification.dax    4139 unités lexicales

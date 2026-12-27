@@ -1,0 +1,19 @@
+Aissatou Diallo / Global Logistics / Archive des contrôles V2
+
+GlobalLogistics
+10368 observations acceptées, 32 rejets.
+       Jeu     Modele Cible  Population  Positifs  Examines  Detectes  Precision  Rappel     AP    AUC  Brier  Retenu
+Validation Logistique Cible        1944       294       195        67     0.3436  0.2279 0.3066 0.7027 0.1192       0
+      Test Logistique Cible        2592       374       260       114     0.4385  0.3048 0.3473 0.7420 0.1100       0
+Validation   Gradient Cible        1944       294       195        71     0.3641  0.2415 0.3015 0.6874 0.1205       0
+      Test   Gradient Cible        2592       374       260       101     0.3885  0.2701 0.3103 0.7151 0.1135       0
+Validation   Neurones Cible        1944       294       195        64     0.3282  0.2177 0.3220 0.7041 0.1184       1
+      Test   Neurones Cible        2592       374       260       109     0.4192  0.2914 0.3389 0.7322 0.1109       1
+Collecte de 48 lots, nettoyage, scores, évaluations et agrégats reproduits.
+Rejet, doublon contradictoire et huit contrôles SQL conformes.
+Cible AP 0.33895 écart maximal 4.999709285469223e-09
+Scénario de référence, valeur brute 0.8896604938271605
+Concordance du scénario SQL avec le résultat enregistré du classeur.
+Contrôles terminés.
+
+240 scénarios SQL concordants avec le détail, quatre cas invalides sans résultat.

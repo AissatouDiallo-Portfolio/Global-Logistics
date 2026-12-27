@@ -1,0 +1,111 @@
+﻿Controle;Expression;Valeur
+Lignes nettoyées;[Volume étudié];10368
+Taille du calendrier;COUNTROWS('Calendrier');1461
+Lignes de scores;COUNTROWS('Revue');7776
+Livraisons OTIF 2022;CALCULATE([Livraisons OTIF], 'Calendrier'[Exercice] = 2022);0.8584104938271605
+Contrôle annuel 2022;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2022);0.8584104938271605
+Livraisons OTIF 2023;CALCULATE([Livraisons OTIF], 'Calendrier'[Exercice] = 2023);0.845679012345679
+Contrôle annuel 2023;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2023);0.845679012345679
+Livraisons OTIF 2024;CALCULATE([Livraisons OTIF], 'Calendrier'[Exercice] = 2024);0.8468364197530864
+Contrôle annuel 2024;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2024);0.8468364197530864
+Livraisons OTIF 2025;CALCULATE([Livraisons OTIF], 'Calendrier'[Exercice] = 2025);0.8557098765432098
+Contrôle annuel 2025;CALCULATE([Cumul annuel], 'Calendrier'[Exercice] = 2025);0.8557098765432098
+Premier exercice, N-1 vide;CALCULATE(IF(ISBLANK([Référence N-1]),1,0), 'Calendrier'[Exercice] = 2022);1
+Année précédente;CALCULATE([Référence N-1], 'Calendrier'[Exercice] = 2025);0.8468364197530864
+Variation en points;CALCULATE([Évolution en points], 'Calendrier'[Exercice] = 2025);0.8873456790123413
+Douze mois glissants;CALCULATE([Sur douze mois], 'Calendrier'[Exercice] = 2025);0.8557098765432098
+Lille / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lille"")";648
+Lille / Livraisons OTIF;"CALCULATE([Livraisons OTIF], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lille"")";0.9074074074074074
+Lille / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lille"")";60
+Paris / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Paris"")";648
+Paris / Livraisons OTIF;"CALCULATE([Livraisons OTIF], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Paris"")";0.8796296296296297
+Paris / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Paris"")";78
+Lyon / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"")";648
+Lyon / Livraisons OTIF;"CALCULATE([Livraisons OTIF], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"")";0.7345679012345679
+Lyon / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"")";172
+Bordeaux / volume;"CALCULATE([Volume étudié], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Bordeaux"")";648
+Bordeaux / Livraisons OTIF;"CALCULATE([Livraisons OTIF], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Bordeaux"")";0.9012345679012346
+Bordeaux / cas observés;"CALCULATE([Cas observés], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Bordeaux"")";64
+Express / Livraisons OTIF;"CALCULATE([Livraisons OTIF], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"")";0.7175925925925926
+Standard / Livraisons OTIF;"CALCULATE([Livraisons OTIF], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Standard"")";0.7083333333333334
+Relais / Livraisons OTIF;"CALCULATE([Livraisons OTIF], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Relais"")";0.7777777777777778
+2022 Tous Tous 40 / 6;CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6);0.8923611111111112
+Complément 2022 Tous Tous 40 / 6;CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6);528.0
+2022 Tous Tous 0 / 30;CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30);0.8584104938271605
+Complément 2022 Tous Tous 0 / 30;CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30);0.0
+2022 Tous Tous 100 / 0;CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0);0.9436728395061729
+Complément 2022 Tous Tous 100 / 0;CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0);0.0
+2022 Lyon Express 40 / 6;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";0.7916666666666666
+Complément 2022 Lyon Express 40 / 6;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";102.0
+2022 Lyon Express 0 / 30;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.7129629629629629
+Complément 2022 Lyon Express 0 / 30;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.0
+2022 Lyon Express 100 / 0;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.9074074074074074
+Complément 2022 Lyon Express 100 / 0;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.0
+2022 Paris Tous 40 / 6;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";0.9166666666666666
+Complément 2022 Paris Tous 40 / 6;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";90.0
+2022 Paris Tous 0 / 30;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.8935185185185185
+Complément 2022 Paris Tous 0 / 30;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.0
+2022 Paris Tous 100 / 0;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.9521604938271605
+Complément 2022 Paris Tous 100 / 0;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.0
+2022 Tous Relais 40 / 6;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";0.9016203703703703
+Complément 2022 Tous Relais 40 / 6;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";174.0
+2022 Tous Relais 0 / 30;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.8680555555555556
+Complément 2022 Tous Relais 0 / 30;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.0
+2022 Tous Relais 100 / 0;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.9525462962962963
+Complément 2022 Tous Relais 100 / 0;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2022, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.0
+2024 Tous Tous 40 / 6;CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6);0.8831018518518519
+Complément 2024 Tous Tous 40 / 6;CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6);564.0
+2024 Tous Tous 0 / 30;CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30);0.8468364197530864
+Complément 2024 Tous Tous 0 / 30;CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30);0.0
+2024 Tous Tous 100 / 0;CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0);0.9375
+Complément 2024 Tous Tous 100 / 0;CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0);0.0
+2024 Lyon Express 40 / 6;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";0.8055555555555556
+Complément 2024 Lyon Express 40 / 6;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";102.0
+2024 Lyon Express 0 / 30;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.7268518518518519
+Complément 2024 Lyon Express 0 / 30;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.0
+2024 Lyon Express 100 / 0;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.9212962962962963
+Complément 2024 Lyon Express 100 / 0;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.0
+2024 Paris Tous 40 / 6;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";0.9104938271604939
+Complément 2024 Paris Tous 40 / 6;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";114.0
+2024 Paris Tous 0 / 30;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.8811728395061729
+Complément 2024 Paris Tous 0 / 30;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.0
+2024 Paris Tous 100 / 0;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.9552469135802469
+Complément 2024 Paris Tous 100 / 0;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.0
+2024 Tous Relais 40 / 6;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";0.8854166666666666
+Complément 2024 Tous Relais 40 / 6;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";132.0
+2024 Tous Relais 0 / 30;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.8599537037037037
+Complément 2024 Tous Relais 0 / 30;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.0
+2024 Tous Relais 100 / 0;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.9247685185185185
+Complément 2024 Tous Relais 100 / 0;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2024, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.0
+2025 Tous Tous 40 / 6;CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6);0.8896604938271605
+Complément 2025 Tous Tous 40 / 6;CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6);528.0
+2025 Tous Tous 0 / 30;CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30);0.8557098765432098
+Complément 2025 Tous Tous 0 / 30;CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30);0.0
+2025 Tous Tous 100 / 0;CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0);0.9405864197530864
+Complément 2025 Tous Tous 100 / 0;CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0);0.0
+2025 Lyon Express 40 / 6;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";0.8009259259259259
+Complément 2025 Lyon Express 40 / 6;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";108.0
+2025 Lyon Express 0 / 30;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.7175925925925926
+Complément 2025 Lyon Express 0 / 30;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.0
+2025 Lyon Express 100 / 0;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.9305555555555556
+Complément 2025 Lyon Express 100 / 0;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Lyon"", 'Categorie'[Famille] = ""Express"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.0
+2025 Paris Tous 40 / 6;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";0.9027777777777778
+Complément 2025 Paris Tous 40 / 6;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";90.0
+2025 Paris Tous 0 / 30;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.8796296296296297
+Complément 2025 Paris Tous 0 / 30;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.0
+2025 Paris Tous 100 / 0;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.9367283950617284
+Complément 2025 Paris Tous 100 / 0;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Entite'[Groupe] = ""Paris"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.0
+2025 Tous Relais 40 / 6;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";0.8993055555555556
+Complément 2025 Tous Relais 40 / 6;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 40, 'Hypothese'[Valeur] = 6)";144.0
+2025 Tous Relais 0 / 30;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.8715277777777778
+Complément 2025 Tous Relais 0 / 30;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 0, 'Hypothese'[Valeur] = 30)";0.0
+2025 Tous Relais 100 / 0;"CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.9398148148148148
+Complément 2025 Tous Relais 100 / 0;"CALCULATE([Frais de correction], 'Calendrier'[Exercice] = 2025, 'Categorie'[Famille] = ""Relais"", 'Levier'[Valeur] = 100, 'Hypothese'[Valeur] = 0)";0.0
+Valeurs par défaut;CALCULATE([OTIF simulé], 'Calendrier'[Exercice] = 2025);0.8896604938271605
+Détections retenues;[Détections retenues];109.0
+Précision du modèle;[Précision du modèle];0.41923077
+Rappel du modèle;[Rappel du modèle];0.29144385
+Résultat du modèle Logistique;"CALCULATE([Détectés], 'Revue'[Methode] = ""Logistique"")";114.0
+Résultat du modèle Gradient;"CALCULATE([Détectés], 'Revue'[Methode] = ""Gradient"")";101.0
+Résultat du modèle Neurones;"CALCULATE([Détectés], 'Revue'[Methode] = ""Neurones"")";109.0
+Classement mensuel;[Revue mensuelle retenue];110
